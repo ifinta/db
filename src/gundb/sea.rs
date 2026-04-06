@@ -1,5 +1,5 @@
-use crate::i18n::Language;
-use super::i18n::{DbI18n, db_i18n};
+use zsozso_common::Language;
+use super::i18n::db_i18n;
 
 use serde::{Deserialize, Serialize};
 

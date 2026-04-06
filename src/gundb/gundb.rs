@@ -5,9 +5,10 @@ use wasm_bindgen::JsCast;
 use wasm_bindgen::JsValue;
 use wasm_bindgen_futures::JsFuture;
 
-use crate::i18n::Language;
+use zsozso_common::Language;
 use super::{Db, GunConfig, GunValue};
-use super::i18n::{DbI18n, db_i18n};
+use super::i18n::{db_i18n};
+
 use super::sea::SeaKeyPair;
 
 fn log(msg: &str) {

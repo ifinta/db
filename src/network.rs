@@ -1,4 +1,4 @@
-use crate::i18n::Language;
+use zsozso_common::Language;
 use super::gundb::{Db, GunDb, GunConfig, GunValue, SeaKeyPair};
 
 fn log(msg: &str) {

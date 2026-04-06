@@ -1,4 +1,4 @@
-use super::DbI18n;
+use zsozso_common::DbI18n;
 
 pub struct FrenchDb;
 
