@@ -256,6 +256,31 @@ impl GunDb {
             Ok(())
         }
     }
+
+    /// Check if a GUN relay is reachable.
+    ///
+    /// Calls `window.__gun_bridge.checkRelay(url, timeoutMs)` which does
+    /// a `fetch` to the relay URL.  Returns `true` if reachable.
+    pub async fn check_relay(url: &str, timeout_ms: u32) -> Result<bool, String> {
+        log(&format!("[GunDb::check_relay] url={}, timeout={}ms", url, timeout_ms));
+        let bridge = gun_bridge().map_err(|e| format!("check_relay: {}", e))?;
+        let check_fn = bridge_fn(&bridge, "checkRelay")
+            .map_err(|e| format!("check_relay: {}", e))?;
+
+        let promise_val = check_fn.call2(
+            &bridge,
+            &JsValue::from_str(url),
+            &JsValue::from_f64(timeout_ms as f64),
+        ).map_err(|e| format!("check_relay call failed: {:?}", e))?;
+
+        let promise: js_sys::Promise = promise_val.unchecked_into();
+        let result = JsFuture::from(promise).await
+            .map_err(|e| format!("check_relay promise rejected: {:?}", e))?;
+
+        let json_str = result.as_string().unwrap_or_default();
+        log(&format!("[GunDb::check_relay] result: {}", json_str));
+        Ok(json_str.contains("\"ok\":true"))
+    }
 }
 
 /// Poll pending subscription updates from the JS side.
