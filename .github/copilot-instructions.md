@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is a **shared Rust library** (git submodule) providing the decentralized database abstraction layer for the Iceberg Protocol ecosystem. It is included as a submodule in every Iceberg Protocol app (cyf, proof-of-zsozso, mlm, gun-connect, admin, merlin).
+This is a **shared Rust library** (Cargo git dependency) providing the decentralized database abstraction layer for the Iceberg Protocol ecosystem. It is consumed as a Cargo git dependency by every Iceberg Protocol app (cyf, proof-of-zsozso, mlm, gun-connect, admin, merlin).
 
 **This is NOT a standalone app.** It is a library crate — no `main.rs`, no `Dioxus.toml`, no PWA assets.
 
@@ -18,7 +18,8 @@ Provides the `Db` and `Sea` traits and their GUN.js implementations (`GunDb`, `G
 - **`src/db/gundb/gundb.rs`** — Full GUN bridge integration: async get/put/on/off, putSigned, poll_subscription
 - **`src/db/gundb/sea.rs`** — `GunSea` struct implementing `Sea` trait: pair, pair_from_seed, sign, verify, encrypt, decrypt, work, secret
 - **`src/db/gundb/i18n/`** — `DbI18n` trait + 5 language implementations (English, Hungarian, French, German, Spanish)
-- **`src/i18n.rs`** — `Language` enum shared across the ecosystem - it isn't copied here, it is in the App src folder, which App using this library
+
+Note: The `Language` enum and `DbI18n` trait definition live in the `zsozso-common` crate. This library implements `DbI18n` for each language.
 
 ## Core Traits
 
@@ -31,7 +32,7 @@ Provides the `Db` and `Sea` traits and their GUN.js implementations (`GunDb`, `G
 
 ## JS Bridges
 
-This library depends on two JS bridge files (it isn't copied here, it is in the App root folder, which App using this library):
+This library depends on two JS bridge files (provided by the consuming app, not this library):
 
 | Bridge | JS file | Rust module |
 |--------|---------|-------------|
