@@ -25,13 +25,15 @@ Provides the `Db`, `Sea`, and `NetworkGraph` traits and their GUN.js implementat
 - `src/network.rs` — `NetworkGraph` trait + `GunNetworkGraph` implementation
 - `src/gundb/i18n/` — `DbI18n` implementations (English, Hungarian, French, German, Spanish)
 
-## JS Bridges (provided by consuming app)
+## JS Bridges (`js/` Subtree)
+
+Canonical GUN/SEA scripts and bridge wrappers are attached at `js/` via `git subtree` from [`js-gundb`](https://github.com/ifinta/js-gundb) (and staged flat into `dist/` by consuming apps):
 
 | Bridge | JS file | Rust module |
 |--------|---------|-------------|
-| `__gun_bridge` | `gun_bridge.js` | `db::gundb` |
-| `__sea_bridge` | `sea_bridge.js` | `db::gundb::sea` |
+| `__gun_bridge` | `js/gun_bridge.js` (+ `js/gun.js`) | `db::gundb` |
+| `__sea_bridge` | `js/sea_bridge.js` (+ `js/sea.js`) | `db::gundb::sea` |
 
 ## Ecosystem
 
-Sibling libraries: [ledger](https://github.com/ifinta/ledger), [store](https://github.com/ifinta/store), [zsozso-common](https://github.com/ifinta/zsozso-common)
+Sibling libraries: [ledger](https://github.com/ifinta/ledger), [store](https://github.com/ifinta/store), [zsozso-common](https://github.com/ifinta/zsozso-common), [js-gundb](https://github.com/ifinta/js-gundb)
